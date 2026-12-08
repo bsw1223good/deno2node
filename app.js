@@ -1,3 +1,4 @@
+import { count, statsAllowed, setStatsAllowed, onStatsChange } from "./count.js";
 import { convert } from "./core.js";
 
 const $ = (id) => document.getElementById(id);
@@ -51,6 +52,7 @@ function run() {
     return;
   }
   showStatus("");
+  if ($("dj").value !== EX_DJ || $("src").value !== EX_SRC) count("deno2node", "run-ok"); else count("deno2node", "run-example");
   const s = r.stats;
   $("sum").innerHTML =
     `<div class="crit"><b>${s.critical}</b>critical</div>` +
@@ -87,3 +89,11 @@ document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("clic
   setTimeout(() => (b.textContent = "Copy"), 1500);
 }));
 setCopy(false);
+
+const statsBox = document.getElementById("stats");
+if (statsBox) {
+  statsBox.checked = statsAllowed();
+  onStatsChange((v) => { statsBox.checked = v; });
+  statsBox.addEventListener("change", () => { setStatsAllowed(statsBox.checked); if (statsBox.checked) count("deno2node", "view"); });
+}
+count("deno2node", "view");

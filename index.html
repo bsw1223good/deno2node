@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://hits.sh; base-uri 'none'; form-action 'none'">
 <title>Deno to Node Migration Checker</title>
 <meta name="description" content="Free in-browser checker for moving a Deno project to Node.js: drafts package.json and tsconfig.json from deno.json, and flags the Deno APIs and jsr:, npm: and URL imports it recognizes, with Node replacements. Nothing is uploaded.">
 <style>
@@ -93,6 +93,7 @@ a{color:var(--accent)}
   <footer>
     <p>Free and open source (MIT). The drafts are a starting point, not a guarantee — review every warning and run your tests. Reference: <a href="https://nodejs.org/api/" rel="noopener">Node.js API docs</a> · <a href="https://jsr.io/docs/npm-compatibility" rel="noopener">JSR npm compatibility</a>.</p>
     <p>Wrong mapping or a missing API? <a href="https://github.com/bsw1223good/deno2node/issues" rel="noopener">Open an issue</a>. Want a command-line version that scans a whole repository? Give a 👍 on <a href="https://github.com/bsw1223good/deno2node/issues/1" rel="noopener">issue #1</a>.</p>
+    <p><label><input type="checkbox" id="stats"> Allow usage statistics</label> — optional. If you allow it, this tool uses hits.sh to count page loads and processing events in aggregate. Hits.sh receives your IP address and standard browser request information. According to its <a href="https://hits.sh/privacy/" rel="noopener">privacy policy</a>, it does not track IP addresses. No file contents, filenames, pasted text or processing results are sent. The tool works normally without analytics.</p>
   </footer>
 </div>
 <script type="module" src="./app.js"></script>
